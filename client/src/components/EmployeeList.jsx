@@ -32,7 +32,7 @@ const EmployeeList = ({ employees, onEdit, onDelete }) => {
                             </td>
                             <td style={{ color: 'var(--text-secondary)' }}>{emp.email}</td>
                             <td><span className="badge">{emp.position}</span></td>
-                            <td>{emp.department}</td>
+                            <td>{emp.department || emp?.Department?.name}</td>
                             <td>${Number(emp.salary).toLocaleString()}</td>
                             <td>{new Date(emp.dateOfJoining).toLocaleDateString()}</td>
                             <td>

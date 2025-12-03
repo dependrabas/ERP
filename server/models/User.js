@@ -12,7 +12,8 @@ const User = sequelize.define('User', {
         allowNull: false
     },
     role: {
-        type: DataTypes.ENUM('admin', 'client'),
+        // Expanded roles for RBAC foundation
+        type: DataTypes.ENUM('admin', 'hr', 'manager', 'employee', 'client'),
         defaultValue: 'client'
     }
 });

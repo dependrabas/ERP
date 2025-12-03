@@ -22,9 +22,15 @@ const Employee = sequelize.define('Employee', {
         type: DataTypes.STRING,
         allowNull: false
     },
+    // Legacy department name kept for compatibility with existing UI/data
     department: {
         type: DataTypes.STRING,
         allowNull: false
+    },
+    // New normalized department reference
+    departmentId: {
+        type: DataTypes.INTEGER,
+        allowNull: true
     },
     salary: {
         type: DataTypes.FLOAT,
@@ -33,6 +39,19 @@ const Employee = sequelize.define('Employee', {
     dateOfJoining: {
         type: DataTypes.DATEONLY,
         allowNull: false
+    },
+    userId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+        references: {
+            model: 'Users',
+            key: 'id'
+        }
+    },
+    status: {
+        type: DataTypes.STRING,
+        allowNull: true,
+        defaultValue: 'Active'
     }
 });
 

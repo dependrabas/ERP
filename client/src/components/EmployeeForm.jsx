@@ -7,13 +7,26 @@ const EmployeeForm = ({ employee, onSubmit, onCancel }) => {
         email: '',
         position: '',
         department: '',
+        departmentId: '',
         salary: '',
         dateOfJoining: ''
     });
 
+    const [departments, setDepartments] = useState([]);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        fetch('http://localhost:5001/api/departments', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        })
+            .then(r => r.json())
+            .then(setDepartments)
+            .catch(() => setDepartments([]));
+    }, []);
+
     useEffect(() => {
         if (employee) {
-            setFormData(employee);
+            setFormData({ ...employee, departmentId: employee.departmentId || employee.Department?.id || '' });
         }
     }, [employee]);
 
@@ -83,12 +96,21 @@ const EmployeeForm = ({ employee, onSubmit, onCancel }) => {
                         </div>
                         <div className="form-group">
                             <label>Department</label>
-                            <input
-                                name="department"
-                                value={formData.department}
-                                onChange={handleChange}
+                            <select
+                                name="departmentId"
+                                value={formData.departmentId}
+                                onChange={(e) => {
+                                    const depId = e.target.value;
+                                    const dep = departments.find(d => String(d.id) === String(depId));
+                                    setFormData(prev => ({ ...prev, departmentId: depId, department: dep ? dep.name : '' }));
+                                }}
                                 required
-                            />
+                            >
+                                <option value="">Select department</option>
+                                {departments.map(d => (
+                                    <option key={d.id} value={d.id}>{d.name}</option>
+                                ))}
+                            </select>
                         </div>
                     </div>
 

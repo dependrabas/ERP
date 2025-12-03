@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "jest",
+    "seed": "node -e \"fetch('http://localhost:5001/api/dev/seed', {method:'POST'}).then(r=>r.json()).then(console.log)\""
   },
   "keywords": [],
   "author": "",
@@ -18,5 +21,9 @@
     "jsonwebtoken": "^9.0.2",
     "sequelize": "^6.37.7",
     "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.1.4"
   }
 }
